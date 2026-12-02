@@ -1,0 +1,47 @@
+.dotnet/
+bin/
+obj/
+TestResults/
+*.trx
+
+# Configuración local y credenciales
+appsettings*.json
+!appsettings.example.json
+.env
+.env.*
+.mcp/
+.mcp.json
+private/
+http-client.env.json
+http-client.env.json.user
+http-client.private.env.json
+*.http.user
+*.cer
+*.crt
+*.der
+*.key
+*.pem
+*.pfx
+*.p12
+*.p7b
+*.p7c
+
+# Comprobantes, sobres, paquetes y datos de operación
+*.xml
+*.soap
+*.pdf
+*.zip
+*.7z
+*.rar
+*.csv
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.log
+
+# Evidencia fiscal y metadatos de renderizado propios del equipo
+/docs/40-delivery/evidencia-mcp-sat-consulta-recuperacion.md
+/docs/arquitectura/diagrams/render-manifest.json
