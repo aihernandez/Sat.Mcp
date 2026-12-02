@@ -1,0 +1,8 @@
+### Download an authorized package (CFDI)
+# Check Provider status and the base64 Paquete on success.
+POST https://cfdidescargamasiva.clouda.sat.gob.mx/DescargaMasivaService.svc
+Content-Type: text/xml; charset=utf-8
+SOAPAction: "http://DescargaMasivaTerceros.sat.gob.mx/IDescargaMasivaTercerosService/Descargar"
+Authorization: WRAP access_token="{{$processEnv SAT_CFDI_ACCESS_TOKEN}}"
+
+{{$processEnv SAT_CFDI_DOWNLOAD_PACKAGE_SOAP}}

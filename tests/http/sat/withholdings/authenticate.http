@@ -1,0 +1,7 @@
+### Authenticate (WITHHOLDINGS)
+# Check AutenticaResult.
+POST https://retendescargamasivasolicitud.clouda.sat.gob.mx/Autenticacion/Autenticacion.svc
+Content-Type: text/xml; charset=utf-8
+SOAPAction: "http://DescargaMasivaTerceros.gob.mx/IAutenticacion/Autentica"
+
+{{$processEnv SAT_WITHHOLDINGS_AUTHENTICATE_SOAP}}

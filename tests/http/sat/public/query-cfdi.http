@@ -1,0 +1,13 @@
+### Query CFDI status with a synthetic fiscal UUID
+# Expected SAT result: N - 602, No Encontrado.
+POST https://consultaqr.facturaelectronica.sat.gob.mx/ConsultaCFDIService.svc
+Content-Type: text/xml; charset=utf-8
+SOAPAction: "http://tempuri.org/IConsultaCFDIService/Consulta"
+
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Body>
+    <Consulta xmlns="http://tempuri.org/">
+      <expresionImpresa>?id=660bc9f1-e23b-43d4-adff-7cd2e348432c&amp;re=XAXX010101000&amp;rr=XEXX010101000&amp;tt=25.5&amp;fe=QWJjZA%3D%3D</expresionImpresa>
+    </Consulta>
+  </s:Body>
+</s:Envelope>

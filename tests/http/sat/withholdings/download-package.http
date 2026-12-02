@@ -1,0 +1,8 @@
+### Download an authorized package (WITHHOLDINGS)
+# Check Provider status and the base64 Paquete on success.
+POST https://retendescargamasiva.clouda.sat.gob.mx/DescargaMasivaService.svc
+Content-Type: text/xml; charset=utf-8
+SOAPAction: "http://DescargaMasivaTerceros.sat.gob.mx/IDescargaMasivaTercerosService/Descargar"
+Authorization: WRAP access_token="{{$processEnv SAT_WITHHOLDINGS_ACCESS_TOKEN}}"
+
+{{$processEnv SAT_WITHHOLDINGS_DOWNLOAD_PACKAGE_SOAP}}
