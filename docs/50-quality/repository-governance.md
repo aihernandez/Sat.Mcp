@@ -1,6 +1,6 @@
 # Gobierno del repositorio
 
-Sat.Mcp usa `main` como rama base y `origin` como remoto del repositorio privado.
+Sat.Mcp usa `main` como rama base y `origin` como remoto del repositorio público.
 [Repositorio de Sat.Mcp en GitHub](https://github.com/aihernandez/Sat.Mcp)
 
 | Aspecto | Convención propuesta |
