@@ -1,0 +1,19 @@
+flowchart TB
+    subgraph layout_top[" "]
+            operador["Operador fiscal<br/>[Persona]<br/>Consulta CFDI y revisa resultados."]
+            codex["Codex<br/>[Sistema externo]<br/>Invoca herramientas y presenta resultados."]
+            administrador["Administrador fiscal<br/>[Persona]<br/>Configura el perfil y valida su e.firma."]
+    end
+    subgraph layout_center[" "]
+            sat_mcp["Sat.Mcp<br/>[Sistema de software]<br/>Verifica CFDI y amplía el acceso a descargas y conciliación."]
+    end
+    subgraph layout_bottom[" "]
+            sat["SAT<br/>[Sistema externo]<br/>Consulta pública y descarga masiva con e.firma."]
+    end
+    operador -->|"Pide una consulta o revisa el resultado."| codex
+    codex -->|"Invoca la consulta pública mediante MCP."| sat_mcp
+    administrador -->|"Configura localmente el perfil fiscal y su e.firma."| sat_mcp
+    sat_mcp -->|"Consulta CFDI por SOAP y HTTPS. La descarga con e.firma es propuesta."| sat
+    style layout_top fill:none,stroke:none
+    style layout_center fill:none,stroke:none
+    style layout_bottom fill:none,stroke:none

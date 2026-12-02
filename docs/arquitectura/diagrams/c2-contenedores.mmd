@@ -1,0 +1,28 @@
+flowchart TB
+    subgraph layout_top[" "]
+            codex["Codex<br/>[Sistema externo]<br/>Abre la sesión local de herramientas."]
+            administrador["Administrador fiscal<br/>[Persona]<br/>Administra perfiles desde el equipo."]
+    end
+    subgraph layout_center[" "]
+        subgraph sat_mcp["Sat.Mcp · Límite del sistema"]
+            host["Servidor Sat.Mcp<br/>[Contenedor]<br/>Coordina herramientas y documentos."]
+            firmador["Firmador SAT<br/>[Contenedor]<br/>Firma peticiones y conserva el token."]
+            satctl["satctl<br/>[Contenedor]<br/>Registra, valida y rota credenciales."]
+            documentos["Almacén documental<br/>[Almacén de datos]<br/>Guarda ZIP, XML, acuses y estados."]
+            credenciales["Almacén de credenciales<br/>[Almacén de datos]<br/>Guarda e.firma bajo la cuenta del firmador."]
+        end
+    end
+    subgraph layout_bottom[" "]
+            sat["SAT<br/>[Sistema externo]<br/>SOAP de consulta y recuperación."]
+    end
+    codex -->|"Invoca herramientas por stdio."| host
+    administrador -->|"Configura el perfil con un asistente local."| satctl
+    host -->|"Solicita una descarga autorizada para el perfil."| firmador
+    satctl -->|"Registra y rota la e.firma por el canal de administración."| firmador
+    host -->|"Guarda archivos y reanuda solicitudes por ID."| documentos
+    firmador -->|"Recupera la credencial bajo su identidad Windows."| credenciales
+    host -->|"Consulta estado CFDI por SOAP y HTTPS."| sat
+    firmador -->|"Firma y llama los endpoints de descarga por HTTPS."| sat
+    style layout_top fill:none,stroke:none
+    style layout_center fill:none,stroke:none
+    style layout_bottom fill:none,stroke:none

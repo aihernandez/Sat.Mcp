@@ -1,0 +1,68 @@
+Table fiscal_profile {
+  id uuid [pk]
+  alias varchar [not null, unique]
+  tax_id varchar [not null]
+  credential_ref varchar
+  enabled boolean [not null]
+}
+
+Table profile_permission {
+  id uuid [pk]
+  profile_id uuid [not null]
+  principal_sid varchar [not null]
+  operation varchar [not null]
+  active boolean [not null]
+
+  indexes {
+    (profile_id, principal_sid, operation) [unique]
+  }
+}
+
+Table download_request {
+  id uuid [pk]
+  profile_id uuid [not null]
+  operation_key uuid [not null]
+  sat_request_id varchar
+  role varchar [not null]
+  from_date date [not null]
+  through_date date [not null]
+  delivery_kind varchar [not null]
+  local_status varchar [not null]
+  sat_status integer
+  sat_code varchar
+  updated_at timestamp [not null]
+
+  indexes {
+    (profile_id, operation_key) [unique]
+    (profile_id, sat_request_id) [unique]
+  }
+}
+
+Table download_package {
+  id uuid [pk]
+  request_id uuid [not null]
+  sat_package_id varchar [not null]
+  artifact_ref varchar
+  sha256 char(64)
+  storage_status varchar [not null]
+  received_at timestamp
+
+  indexes {
+    (request_id, sat_package_id) [unique]
+  }
+}
+
+Table audit_event {
+  id uuid [pk]
+  profile_id uuid
+  principal_ref varchar [not null]
+  operation varchar [not null]
+  correlation_id uuid [not null]
+  outcome varchar [not null]
+  recorded_at timestamp [not null]
+}
+
+Ref: profile_permission.profile_id > fiscal_profile.id
+Ref: download_request.profile_id > fiscal_profile.id
+Ref: download_package.request_id > download_request.id
+Ref: audit_event.profile_id > fiscal_profile.id

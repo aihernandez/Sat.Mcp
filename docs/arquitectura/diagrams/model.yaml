@@ -1,0 +1,400 @@
+renderer: drawio
+status: proposed
+source_ids:
+- SRC-SATMCP-CODIGO
+- SRC-SATMCP-DISENO
+- SRC-C4
+- SRC-OWNER-DIAGRAM-STYLE
+views:
+- id: c1-contexto
+  level: 1
+  focus: sat_mcp
+  title: C1 · Contexto de Sat.Mcp
+  boundary_label: Sistema en estudio
+  nodes:
+  - id: operador
+    name: Operador fiscal
+    type: Persona
+    detail: Consulta CFDI y revisa resultados.
+    technology: Usuario del servicio
+    status: actual
+    band: top
+    position:
+    - 125
+    - 145
+  - id: codex
+    name: Codex
+    type: Sistema externo
+    detail: Invoca herramientas y presenta resultados.
+    technology: Cliente MCP
+    status: actual
+    band: top
+    position:
+    - 580
+    - 145
+  - id: administrador
+    name: Administrador fiscal
+    type: Persona
+    detail: Configura el perfil y valida su e.firma.
+    technology: Operador autorizado
+    status: propuesto
+    band: top
+    position:
+    - 1065
+    - 145
+  - id: sat_mcp
+    name: Sat.Mcp
+    type: Sistema de software
+    detail: Verifica CFDI y amplía el acceso a descargas y conciliación.
+    technology: Integración fiscal
+    status: mixto
+    band: center
+    position:
+    - 530
+    - 377
+  - id: sat
+    name: SAT
+    type: Sistema externo
+    detail: Consulta pública y descarga masiva con e.firma.
+    technology: Servicios fiscales oficiales
+    status: externo
+    band: bottom
+    position:
+    - 530
+    - 592
+  edges:
+  - - operador
+    - codex
+    - Pide una consulta o revisa el resultado.
+  - - codex
+    - sat_mcp
+    - Invoca la consulta pública mediante MCP.
+  - - administrador
+    - sat_mcp
+    - Configura localmente el perfil fiscal y su e.firma.
+  - - sat_mcp
+    - sat
+    - Consulta CFDI por SOAP y HTTPS. La descarga con e.firma es propuesta.
+- id: c2-contenedores
+  level: 2
+  focus: sat_mcp
+  title: C2 · Contenedores y límites de acceso
+  boundary_label: Sat.Mcp · Límite del sistema
+  nodes:
+  - id: codex
+    name: Codex
+    type: Sistema externo
+    detail: Abre la sesión local de herramientas.
+    technology: Cliente MCP
+    status: actual
+    band: top
+    position:
+    - 115
+    - 126
+  - id: administrador
+    name: Administrador fiscal
+    type: Persona
+    detail: Administra perfiles desde el equipo.
+    technology: Operador autorizado
+    status: propuesto
+    band: top
+    position:
+    - 1045
+    - 126
+  - id: host
+    name: Servidor Sat.Mcp
+    type: Contenedor
+    detail: Coordina herramientas y documentos.
+    technology: .NET 11 · stdio
+    status: mixto
+    band: center
+    position:
+    - 115
+    - 350
+  - id: firmador
+    name: Firmador SAT
+    type: Contenedor
+    detail: Firma peticiones y conserva el token.
+    technology: Proceso aislado · Windows
+    status: propuesto
+    band: center
+    position:
+    - 580
+    - 350
+  - id: satctl
+    name: satctl
+    type: Contenedor
+    detail: Registra, valida y rota credenciales.
+    technology: CLI de administración
+    status: propuesto
+    band: center
+    position:
+    - 1045
+    - 350
+  - id: documentos
+    name: Almacén documental
+    type: Almacén de datos
+    detail: Guarda ZIP, XML, acuses y estados.
+    technology: Archivos por perfil e índice
+    status: propuesto
+    band: center
+    position:
+    - 115
+    - 551
+  - id: credenciales
+    name: Almacén de credenciales
+    type: Almacén de datos
+    detail: Guarda e.firma bajo la cuenta del firmador.
+    technology: Protección Windows · DPAPI
+    status: propuesto
+    band: center
+    position:
+    - 580
+    - 551
+  - id: sat
+    name: SAT
+    type: Sistema externo
+    detail: SOAP de consulta y recuperación.
+    technology: Servicios fiscales oficiales
+    status: externo
+    band: bottom
+    position:
+    - 900
+    - 765
+  edges:
+  - - codex
+    - host
+    - Invoca herramientas por stdio.
+  - - administrador
+    - satctl
+    - Configura el perfil con un asistente local.
+  - - host
+    - firmador
+    - Solicita una descarga autorizada para el perfil.
+  - - satctl
+    - firmador
+    - Registra y rota la e.firma por el canal de administración.
+  - - host
+    - documentos
+    - Guarda archivos y reanuda solicitudes por ID.
+  - - firmador
+    - credenciales
+    - Recupera la credencial bajo su identidad Windows.
+  - - host
+    - sat
+    - Consulta estado CFDI por SOAP y HTTPS.
+  - - firmador
+    - sat
+    - Firma y llama los endpoints de descarga por HTTPS.
+- id: c3-componentes
+  level: 3
+  focus: host
+  title: C3 · Componentes del servidor MCP
+  boundary_label: Servidor Sat.Mcp · Componentes del proceso
+  nodes:
+  - id: codex
+    name: Codex
+    type: Sistema externo
+    detail: Entrega argumentos y consume salidas.
+    technology: Cliente MCP
+    status: actual
+    band: top
+    position:
+    - 642
+    - 118
+  - id: entrada
+    name: Entrada MCP
+    type: Componente
+    detail: Registra herramientas y serializa resultados.
+    technology: SDK C# · stdio
+    status: mixto
+    band: center
+    position:
+    - 642
+    - 335
+  - id: perfiles
+    name: Control de perfiles
+    type: Componente
+    detail: Valida acceso al RFC y a los archivos del perfil.
+    technology: Autorización por operación
+    status: propuesto
+    band: center
+    position:
+    - 1140
+    - 335
+  - id: consulta_cfdi
+    name: Consulta pública CFDI
+    type: Componente
+    detail: Valida datos y adapta el acuse del SAT.
+    technology: C# · consulta puntual
+    status: actual
+    band: center
+    position:
+    - 95
+    - 553
+  - id: descargas
+    name: Orquestador de descargas
+    type: Componente
+    detail: Gestiona solicitud, seguimiento y paquetes.
+    technology: Flujo asíncrono
+    status: propuesto
+    band: center
+    position:
+    - 464
+    - 553
+  - id: conciliacion
+    name: Documentos y conciliación
+    type: Componente
+    detail: Importa XML y concilia registros por UUID.
+    technology: Procesamiento documental
+    status: propuesto
+    band: center
+    position:
+    - 833
+    - 553
+  - id: datos_publicos
+    name: Catálogos y listados
+    type: Componente
+    detail: Consulta claves y publicaciones por RFC.
+    technology: Datos públicos
+    status: propuesto
+    band: center
+    position:
+    - 1202
+    - 553
+  - id: sat
+    name: SAT
+    type: Sistema externo
+    detail: Consulta CFDI y publicación de datos.
+    technology: Servicios fiscales oficiales
+    status: externo
+    band: bottom
+    position:
+    - 95
+    - 770
+  - id: firmador
+    name: Firmador SAT
+    type: Contenedor
+    detail: Ejecuta las operaciones autenticadas del SAT.
+    technology: Proceso aislado
+    status: propuesto
+    band: bottom
+    position:
+    - 464
+    - 770
+  - id: documentos
+    name: Almacén documental
+    type: Almacén de datos
+    detail: Conserva paquetes, metadatos y reportes.
+    technology: Archivos por perfil e índice
+    status: propuesto
+    band: bottom
+    position:
+    - 833
+    - 770
+  edges:
+  - - codex
+    - entrada
+    - Invoca herramientas mediante el protocolo MCP.
+  - - entrada
+    - perfiles
+    - Comprueba permisos de perfil y operación.
+  - - entrada
+    - consulta_cfdi
+    - Despacha la verificación puntual.
+  - - entrada
+    - descargas
+    - Despacha una solicitud de descarga autorizada.
+  - - entrada
+    - conciliacion
+    - Despacha importación, búsqueda o conciliación autorizada.
+  - - entrada
+    - datos_publicos
+    - Despacha la búsqueda en catálogos o listados.
+  - - consulta_cfdi
+    - sat
+    - Verifica estado de la factura por SOAP y HTTPS.
+  - - descargas
+    - firmador
+    - Pide autenticar, solicitar, verificar o descargar.
+  - - descargas
+    - documentos
+    - Persiste ID, estado y paquetes por perfil.
+  - - conciliacion
+    - documentos
+    - Lee XML y guarda índices o resultados.
+  - - datos_publicos
+    - sat
+    - Actualiza archivos públicos desde las fuentes del SAT.
+- id: c4-codigo
+  level: 4
+  focus: consulta_cfdi
+  title: C4 · Código de la consulta pública CFDI
+  boundary_label: Consulta pública CFDI
+  nodes:
+  - id: program
+    name: Program.cs
+    type: Composición
+    detail: Configura dependencias, límites HTTP y stdio.
+    technology: Host .NET y registro MCP
+    status: actual
+    band: top
+    position:
+    - 548
+    - 135
+  - id: cfditools
+    name: CfdiTools
+    type: Clase C#
+    detail: Valida datos y arma la expresión CFDI.
+    technology: Tools/CfdiTools.cs
+    status: actual
+    band: center
+    position:
+    - 112
+    - 374
+  - id: client
+    name: SatCfdiClient
+    type: Clase C#
+    detail: Envía SOAP y parsea el acuse con límites XML.
+    technology: Cfdi/SatCfdiClient.cs
+    status: actual
+    band: center
+    position:
+    - 562
+    - 374
+  - id: resultado
+    name: ConsultaCfdiResult
+    type: Registro C#
+    detail: Agrupa estado, cancelabilidad y validación EFOS.
+    technology: Cfdi/ConsultaCfdiResult.cs
+    status: actual
+    band: center
+    position:
+    - 1012
+    - 374
+  - id: http
+    name: HttpClient
+    type: Dependencia de biblioteca
+    detail: Transporta la petición HTTPS al endpoint del SAT.
+    technology: System.Net.Http
+    status: actual
+    band: center
+    position:
+    - 562
+    - 576
+  edges:
+  - - program
+    - cfditools
+    - Registra sat_consultar_cfdi en el host MCP.
+  - - program
+    - client
+    - Registra el cliente SOAP en inyección de dependencias.
+  - - cfditools
+    - client
+    - Invoca ConsultarAsync con la expresión impresa.
+  - - client
+    - resultado
+    - Construye el resultado tipado desde el acuse SOAP.
+  - - client
+    - http
+    - Envía la petición HTTPS y propaga el token de cancelación.

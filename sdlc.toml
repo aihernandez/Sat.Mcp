@@ -1,0 +1,50 @@
+# Clasificación propuesta para revisión junto con el corte de entrega.
+schema_version = 1
+rules_version = 1
+
+[project]
+profile = "tool"
+reasons = ["Servidor MCP local que ofrece herramientas fiscales a un cliente compatible y requiere una primera entrega verificable."]
+
+[dimensions]
+code_intent = "evolve"
+exposure = "local"
+environment = "local"
+runtime = "service"
+distribution = "private"
+delivery_mode = "pilot"
+deliverable = "tool"
+
+[capabilities]
+consulta_publica_cfdi = "current"
+descarga_cfdi_con_efirma = "future"
+persistence = "future"
+identity = "future"
+conciliacion = "future"
+
+[risk]
+data = "real"
+sensitivity = "sensitive"
+external_effects = true
+
+[tracking]
+mode = "full"
+
+[blueprint]
+source = "conversation"
+captured_on = "2026-11-26"
+
+[[overrides]]
+key = "spec_kit"
+value = "required"
+reason = "El usuario pidió especificaciones y planes. El piloto integra una credencial fiscal, persistencia y un servicio externo."
+
+[[overrides]]
+key = "project_plan"
+value = "required"
+reason = "La secuencia tiene dependencias de autenticación, SAT, almacenamiento y autorización para validar."
+
+[[overrides]]
+key = "design_proposals_max"
+value = 0
+reason = "La entrega inicial utiliza el cliente MCP existente y no incluye una interfaz propia."

@@ -1,0 +1,185 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mxfile host="Electron" version="32.6.1">
+  <diagram id="c4-codigo" name="C4 · Código de la consulta pública CFDI" modelSHA256="57ef1167504877bb6d64c9efa1d1d5b92824c6e213ccf0db3f5fc6a3f3b71412" relationships="[[&quot;program&quot;, &quot;cfditools&quot;, &quot;Registra sat_consultar_cfdi en el host MCP.&quot;], [&quot;program&quot;, &quot;client&quot;, &quot;Registra el cliente SOAP en inyección de dependencias.&quot;], [&quot;cfditools&quot;, &quot;client&quot;, &quot;Invoca ConsultarAsync con la expresión impresa.&quot;], [&quot;client&quot;, &quot;resultado&quot;, &quot;Construye el resultado tipado desde el acuse SOAP.&quot;], [&quot;client&quot;, &quot;http&quot;, &quot;Envía la petición HTTPS y propaga el token de cancelación.&quot;]]">
+    <mxGraphModel dx="1200" dy="750" grid="1" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="971" background="#ffffff">
+      <root>
+      <mxCell id="0" />
+      <mxCell id="1" parent="0" />
+      <mxCell id="canvas" value="" style="rounded=1;arcSize=0;absoluteArcSize=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#ffffff;strokeWidth=1.5;dashed=0;" vertex="1" parent="1">
+        <mxGeometry x="0" y="0" width="1500" height="971" as="geometry" />
+      </mxCell>
+      <mxCell id="title" value="C4 · Código de la consulta pública CFDI" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=37;fontColor=#172e49;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxGeometry x="54" y="25" width="1392" height="54" as="geometry" />
+      </mxCell>
+      <mxCell id="subtitle" value="Clases observadas en el repositorio y dependencias de la consulta puntual." style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=21;fontColor=#536d87;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxGeometry x="55" y="81" width="1390" height="36" as="geometry" />
+      </mxCell>
+      <mxCell id="boundary" value="" style="rounded=1;arcSize=23;absoluteArcSize=1;whiteSpace=wrap;html=1;fillColor=#f3f8fd;strokeColor=#c9ddec;strokeWidth=1.5;dashed=1;" vertex="1" parent="1">
+        <mxGeometry x="67" y="312" width="1365" height="435" as="geometry" />
+      </mxCell>
+      <mxCell id="boundary-title" value="Consulta pública CFDI" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=17;fontColor=#466580;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxGeometry x="89" y="324" width="1321" height="28" as="geometry" />
+      </mxCell>
+      <mxCell id="program" value="" style="rounded=1;arcSize=13;absoluteArcSize=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d7e2ee;strokeWidth=1.5;dashed=0;" vertex="1" parent="1" labelCell="program-title">
+        <mxGeometry x="548" y="135" width="404" height="120" as="geometry" />
+      </mxCell>
+      <mxCell id="program-accent" value="" style="rounded=0;fillColor=#0078d4;strokeColor=none;" vertex="1" parent="1">
+        <mxGeometry x="549" y="150" width="4" height="90" as="geometry" />
+      </mxCell>
+      <mxCell id="program-badge-bg" value="" style="rounded=1;arcSize=7;absoluteArcSize=1;whiteSpace=wrap;html=1;fillColor=#eaf3fc;strokeColor=#eaf3fc;strokeWidth=1.5;dashed=0;" vertex="1" parent="1">
+        <mxGeometry x="565" y="154" width="48" height="40" as="geometry" />
+      </mxCell>
+      <mxCell id="program-badge" value="BOOT" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#0078d4;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxGeometry x="565" y="157" width="48" height="34" as="geometry" />
+      </mxCell>
+      <mxCell id="program-title" value="Program.cs" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=21;fontColor=#172e49;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxGeometry x="626" y="147" width="313" height="31" as="geometry" />
+      </mxCell>
+      <mxCell id="program-type" value="Composición · Existente" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=15;fontColor=#536d87;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxGeometry x="626" y="178" width="314" height="21" as="geometry" />
+      </mxCell>
+      <mxCell id="program-detail" value="Configura dependencias, límites HTTP y stdio." style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=15;fontColor=#33516d;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxGeometry x="565" y="202" width="371" height="25" as="geometry" />
+      </mxCell>
+      <mxCell id="program-tech" value="Host .NET y registro MCP" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#0078d4;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxGeometry x="565" y="229" width="371" height="21" as="geometry" />
+      </mxCell>
+      <mxCell id="cfditools" value="" style="rounded=1;arcSize=13;absoluteArcSize=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d7e2ee;strokeWidth=1.5;dashed=0;" vertex="1" parent="1" labelCell="cfditools-title">
+        <mxGeometry x="112" y="374" width="376" height="120" as="geometry" />
+      </mxCell>
+      <mxCell id="cfditools-accent" value="" style="rounded=0;fillColor=#0078d4;strokeColor=none;" vertex="1" parent="1">
+        <mxGeometry x="113" y="389" width="4" height="90" as="geometry" />
+      </mxCell>
+      <mxCell id="cfditools-badge-bg" value="" style="rounded=1;arcSize=7;absoluteArcSize=1;whiteSpace=wrap;html=1;fillColor=#eaf3fc;strokeColor=#eaf3fc;strokeWidth=1.5;dashed=0;" vertex="1" parent="1">
+        <mxGeometry x="129" y="393" width="48" height="40" as="geometry" />
+      </mxCell>
+      <mxCell id="cfditools-badge" value="TOOL" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#0078d4;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxGeometry x="129" y="396" width="48" height="34" as="geometry" />
+      </mxCell>
+      <mxCell id="cfditools-title" value="CfdiTools" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=21;fontColor=#172e49;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxGeometry x="190" y="386" width="285" height="31" as="geometry" />
+      </mxCell>
+      <mxCell id="cfditools-type" value="Clase C# · Existente" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=15;fontColor=#536d87;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxGeometry x="190" y="417" width="286" height="21" as="geometry" />
+      </mxCell>
+      <mxCell id="cfditools-detail" value="Valida datos y arma la expresión CFDI." style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=15;fontColor=#33516d;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxGeometry x="129" y="441" width="343" height="25" as="geometry" />
+      </mxCell>
+      <mxCell id="cfditools-tech" value="Tools/CfdiTools.cs" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#0078d4;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxGeometry x="129" y="468" width="343" height="21" as="geometry" />
+      </mxCell>
+      <mxCell id="client" value="" style="rounded=1;arcSize=13;absoluteArcSize=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d7e2ee;strokeWidth=1.5;dashed=0;" vertex="1" parent="1" labelCell="client-title">
+        <mxGeometry x="562" y="374" width="376" height="120" as="geometry" />
+      </mxCell>
+      <mxCell id="client-accent" value="" style="rounded=0;fillColor=#0078d4;strokeColor=none;" vertex="1" parent="1">
+        <mxGeometry x="563" y="389" width="4" height="90" as="geometry" />
+      </mxCell>
+      <mxCell id="client-badge-bg" value="" style="rounded=1;arcSize=7;absoluteArcSize=1;whiteSpace=wrap;html=1;fillColor=#eaf3fc;strokeColor=#eaf3fc;strokeWidth=1.5;dashed=0;" vertex="1" parent="1">
+        <mxGeometry x="579" y="393" width="48" height="40" as="geometry" />
+      </mxCell>
+      <mxCell id="client-badge" value="SOAP" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#0078d4;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxGeometry x="579" y="396" width="48" height="34" as="geometry" />
+      </mxCell>
+      <mxCell id="client-title" value="SatCfdiClient" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=21;fontColor=#172e49;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxGeometry x="640" y="386" width="285" height="31" as="geometry" />
+      </mxCell>
+      <mxCell id="client-type" value="Clase C# · Existente" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=15;fontColor=#536d87;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxGeometry x="640" y="417" width="286" height="21" as="geometry" />
+      </mxCell>
+      <mxCell id="client-detail" value="Envía SOAP y parsea el acuse con límites XML." style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=15;fontColor=#33516d;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxGeometry x="579" y="441" width="343" height="25" as="geometry" />
+      </mxCell>
+      <mxCell id="client-tech" value="Cfdi/SatCfdiClient.cs" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#0078d4;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxGeometry x="579" y="468" width="343" height="21" as="geometry" />
+      </mxCell>
+      <mxCell id="resultado" value="" style="rounded=1;arcSize=13;absoluteArcSize=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d7e2ee;strokeWidth=1.5;dashed=0;" vertex="1" parent="1" labelCell="resultado-title">
+        <mxGeometry x="1012" y="374" width="376" height="120" as="geometry" />
+      </mxCell>
+      <mxCell id="resultado-accent" value="" style="rounded=0;fillColor=#0078d4;strokeColor=none;" vertex="1" parent="1">
+        <mxGeometry x="1013" y="389" width="4" height="90" as="geometry" />
+      </mxCell>
+      <mxCell id="resultado-badge-bg" value="" style="rounded=1;arcSize=7;absoluteArcSize=1;whiteSpace=wrap;html=1;fillColor=#eaf3fc;strokeColor=#eaf3fc;strokeWidth=1.5;dashed=0;" vertex="1" parent="1">
+        <mxGeometry x="1029" y="393" width="48" height="40" as="geometry" />
+      </mxCell>
+      <mxCell id="resultado-badge" value="DTO" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#0078d4;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxGeometry x="1029" y="396" width="48" height="34" as="geometry" />
+      </mxCell>
+      <mxCell id="resultado-title" value="ConsultaCfdiResult" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=21;fontColor=#172e49;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxGeometry x="1090" y="386" width="285" height="31" as="geometry" />
+      </mxCell>
+      <mxCell id="resultado-type" value="Registro C# · Existente" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=15;fontColor=#536d87;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxGeometry x="1090" y="417" width="286" height="21" as="geometry" />
+      </mxCell>
+      <mxCell id="resultado-detail" value="Agrupa estado, cancelabilidad y validación EFOS." style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=15;fontColor=#33516d;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxGeometry x="1029" y="441" width="343" height="25" as="geometry" />
+      </mxCell>
+      <mxCell id="resultado-tech" value="Cfdi/ConsultaCfdiResult.cs" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#0078d4;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxGeometry x="1029" y="468" width="343" height="21" as="geometry" />
+      </mxCell>
+      <mxCell id="http" value="" style="rounded=1;arcSize=13;absoluteArcSize=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d7e2ee;strokeWidth=1.5;dashed=0;" vertex="1" parent="1" labelCell="http-title">
+        <mxGeometry x="562" y="576" width="376" height="120" as="geometry" />
+      </mxCell>
+      <mxCell id="http-accent" value="" style="rounded=0;fillColor=#0078d4;strokeColor=none;" vertex="1" parent="1">
+        <mxGeometry x="563" y="591" width="4" height="90" as="geometry" />
+      </mxCell>
+      <mxCell id="http-badge-bg" value="" style="rounded=1;arcSize=7;absoluteArcSize=1;whiteSpace=wrap;html=1;fillColor=#eaf3fc;strokeColor=#eaf3fc;strokeWidth=1.5;dashed=0;" vertex="1" parent="1">
+        <mxGeometry x="579" y="595" width="48" height="40" as="geometry" />
+      </mxCell>
+      <mxCell id="http-badge" value="HTTP" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#0078d4;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxGeometry x="579" y="598" width="48" height="34" as="geometry" />
+      </mxCell>
+      <mxCell id="http-title" value="HttpClient" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=21;fontColor=#172e49;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxGeometry x="640" y="588" width="285" height="31" as="geometry" />
+      </mxCell>
+      <mxCell id="http-type" value="Dependencia de biblioteca · Existente" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=15;fontColor=#536d87;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxGeometry x="640" y="619" width="286" height="21" as="geometry" />
+      </mxCell>
+      <mxCell id="http-detail" value="Transporta la petición HTTPS al endpoint del SAT." style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=15;fontColor=#33516d;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxGeometry x="579" y="643" width="343" height="25" as="geometry" />
+      </mxCell>
+      <mxCell id="http-tech" value="System.Net.Http" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#0078d4;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxGeometry x="579" y="670" width="343" height="21" as="geometry" />
+      </mxCell>
+      <mxCell id="legend-box" value="" style="rounded=1;arcSize=17;absoluteArcSize=1;whiteSpace=wrap;html=1;fillColor=#f3f8fd;strokeColor=#d7e2ee;strokeWidth=1.5;dashed=0;" vertex="1" parent="1">
+        <mxGeometry x="54" y="785" width="1392" height="163" as="geometry" />
+      </mxCell>
+      <mxCell id="legend-title" value="LECTURA DE LAS CONEXIONES" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#466580;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxGeometry x="75" y="797" width="360" height="23" as="geometry" />
+      </mxCell>
+      <mxCell id="legend-colors" value="Azul continuo · dependencia observada en el código" style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=14;fontColor=#536d87;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxGeometry x="75" y="824" width="1348" height="19" as="geometry" />
+      </mxCell>
+      <mxCell id="legend-1" value="1. Registra sat_consultar_cfdi en el host MCP." style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#28445e;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxGeometry x="76" y="849" width="655.5" height="28" as="geometry" />
+      </mxCell>
+      <mxCell id="edge-1" value="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=2.2;strokeColor=#0078d4;dashed=0;dashPattern=5 4;exitX=0.19;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=16;fontStyle=1;fontColor=#172e49;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="program" target="cfditools" legendCell="legend-1">
+        <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="625" y="287" /><mxPoint x="300" y="287" /></Array></mxGeometry>
+      </mxCell>
+      <mxCell id="legend-2" value="2. Registra el cliente SOAP en inyección de dependencias." style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#28445e;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxGeometry x="76" y="879" width="655.5" height="28" as="geometry" />
+      </mxCell>
+      <mxCell id="edge-2" value="2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=2.2;strokeColor=#0078d4;dashed=0;dashPattern=5 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=16;fontStyle=1;fontColor=#172e49;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="program" target="client" legendCell="legend-2">
+        <mxGeometry relative="1" as="geometry" />
+      </mxCell>
+      <mxCell id="legend-3" value="3. Invoca ConsultarAsync con la expresión impresa." style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#28445e;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxGeometry x="76" y="909" width="655.5" height="28" as="geometry" />
+      </mxCell>
+      <mxCell id="edge-3" value="3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=2.2;strokeColor=#0078d4;dashed=0;dashPattern=5 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=16;fontStyle=1;fontColor=#172e49;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="cfditools" target="client" legendCell="legend-3">
+        <mxGeometry relative="1" as="geometry" />
+      </mxCell>
+      <mxCell id="legend-4" value="4. Construye el resultado tipado desde el acuse SOAP." style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#28445e;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxGeometry x="762.5" y="849" width="655.5" height="28" as="geometry" />
+      </mxCell>
+      <mxCell id="edge-4" value="4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=2.2;strokeColor=#0078d4;dashed=0;dashPattern=5 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=16;fontStyle=1;fontColor=#172e49;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="client" target="resultado" legendCell="legend-4">
+        <mxGeometry relative="1" as="geometry" />
+      </mxCell>
+      <mxCell id="legend-5" value="5. Envía la petición HTTPS y propaga el token de cancelación." style="text;html=1;whiteSpace=wrap;overflow=hidden;fillColor=none;strokeColor=none;fontFamily=Segoe UI;fontSize=16;fontColor=#28445e;fontStyle=0;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxGeometry x="762.5" y="879" width="655.5" height="28" as="geometry" />
+      </mxCell>
+      <mxCell id="edge-5" value="5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=2.2;strokeColor=#0078d4;dashed=0;dashPattern=5 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=16;fontStyle=1;fontColor=#172e49;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="client" target="http" legendCell="legend-5">
+        <mxGeometry relative="1" as="geometry" />
+      </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

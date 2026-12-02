@@ -1,0 +1,17 @@
+# Alcance operativo de lectura fiscal
+
+El usuario autorizó consultar y recuperar información de sus perfiles fiscales y pidió evitar actos que produzcan obligaciones o efectos fiscales. Este límite rige las herramientas habilitadas, la configuración y la comprobación con servicios reales.
+
+| Operación | Tratamiento |
+| --- | --- |
+| Estado público de un CFDI, catálogos y publicaciones abiertas | Consulta de fuentes oficiales. |
+| Autenticación para descarga masiva, solicitud de recuperación, verificación y descarga de CFDI o retenciones ya existentes | Permitidas para el perfil del contribuyente y en los servicios documentados. La solicitud abre un folio técnico de recuperación. Limitarse a los periodos y resultados que el servicio ofrezca. [SAT](https://wwwmat.sat.gob.mx/consultas/42968/consulta-y-recuperacion-de-comprobantes-%28nuevo%29?trk=article-ssr-frontend-pulse_little-text-block) |
+| Obtener Opinión del cumplimiento 32-D, Constancia de Situación Fiscal con CIF y reimprimir acuses ya presentados | Permitidas por el portal oficial. El catálogo asiste al titular hasta el canal aplicable. La ficha propia del SAT indica la autenticación y la intervención humana cuando presenta CAPTCHA. [Opinión 32-D, ficha 26/CFF](https://sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/compiladas/Compilado_PrimeraModificacion_Anexo2_RMF2026-17072026.pdf) · [Constancia y acuses del RFC](https://wwwmat.sat.gob.mx/cs/Satellite?c=SATAplicacion&childpagename=SatTyR%2FSATAplicacion%2FSAT_LandingFichaAplicacionLayout&cid=1462228443824&packedargs=d%3DTouch&pagename=TySWrapper) · [Acuses de declaraciones](https://www.sat.gob.mx/cs/Satellite?c=SATAplicacion&childpagename=SatTyR%2FSATAplicacion%2FSAT_LandingFichaAplicacionLayout&cid=1462228877792&pagename=TySWrapper) |
+| Buzón Tributario | La lectura local de un documento que ya aporta el titular es separada de la apertura en el portal. Abrir una notificación pendiente puede generar el acuse electrónico y surtir efectos según el Código Fiscal de la Federación. Excluir la apertura automatizada, firma y acuse. [CFF, artículos 134 y 135](https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf) |
+| Facturación, cancelaciones, declaraciones, aclaraciones, pagos, cambios en RFC, publicidad o delegación de la opinión y transmisiones sectoriales o aduaneras | Excluidas de ejecución. Esto incluye timbrar, solicitar cancelación, aceptar o rechazarla, presentar o modificar trámites y dar de alta terceros. Consultar una cancelación existente por contrato documentado es una operación de lectura. [SAT, cancelación de CFDI](https://wwwmat.sat.gob.mx/consultas/91447/nuevo-esquema-de-cancelacion?trk=article-ssr-frontend-pulse_little-text-block) |
+
+El acceso a descarga masiva usa la e.firma del perfil autorizado. La contraseña de la llave, la llave privada y el token se custodian fuera del contrato MCP. La recuperación de documentos de portal requiere el canal acreditado para cada ficha. Esta revisión acredita los canales oficiales identificados y sus límites operativos.
+
+## Pruebas y credenciales reales
+
+Las pruebas automatizadas usan datos sintéticos y dobles locales. El uso de e.firma real corresponde a la recuperación operativa autorizada. La [colección .http](../../tests/http/sat/README.md) es manual y excluye operaciones de timbrado, cancelación, presentación, pago y notificación. Sus solicitudes autenticadas quedan fuera de la ejecución de xUnit.

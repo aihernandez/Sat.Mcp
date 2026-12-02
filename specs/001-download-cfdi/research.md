@@ -1,0 +1,23 @@
+# Investigación de diseño de descarga CFDI
+
+## Decisiones de trabajo
+
+| Tema | Evidencia y decisión propuesta | Parte pendiente |
+| --- | --- | --- |
+| Servicio de origen | [Recuperación SAT](https://wwwmat.sat.gob.mx/consultas/42968/consulta-y-recuperacion-de-comprobantes-%28nuevo%29) e [interfaces productivas](https://wwwmat.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461174995058&ssbinary=true). Este módulo cubre CFDI emitidos o recibidos por periodo y ZIP. | Registrar la revisión del WSDL productivo de la familia CFDI al construir. |
+| Identidad y firma | [Solicitud y autenticación SAT](https://www.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461175195160&ssbinary=true) y [Arquitectura C2](../../docs/arquitectura/diseno-arquitectonico.md#3-decisiones-propuestas). El certificado de e.firma se verifica con la llave correspondiente y se usa en su proceso dedicado. | Aceptar la cuenta, canal local de acceso y configuración del administrador. |
+| Estado | [Verificación SAT](https://wwwmat.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461175779527&ssbinary=true). El código de la llamada, el estado de la solicitud y sus IDs de paquetes son datos distintos. Mantener el estado local para la pérdida de respuesta. | Confirmar con un perfil autorizado los casos de producción que el simulador no puede acreditar. |
+| Almacenamiento | [Organización de archivos](../../docs/ejemplos-mcp-sat.md#organización-de-archivos). En local, un registro embebido y un directorio por perfil permiten reanudar con menor costo operativo que un servicio de base de datos separado. | Ratificar motor, respaldo, retención, volumen y acceso concurrente. |
+| Pruebas | Evidencia histórica de `sat_consultar_cfdi`. Un contrato SOAP simulado y una prueba SAT real responden preguntas distintas. | Perfil de prueba con autorización y tratamiento de datos aprobado. |
+
+Alternativas conservadas en la autoridad de arquitectura. Un IPC local con autentificación de Windows y ACL es candidato. Streamable HTTP requiere un diseño de identidad extra y queda en la evolución multiusuario.
+
+## Contratos públicos para continuar T001
+
+El 27 de noviembre se contrastó el índice del SAT con las URL productivas publicadas para las familias CFDI y retenciones. Ambas familias documentan autenticación, solicitud, verificación y descarga, con endpoints específicos por familia. El manual de solicitud 1.2 documenta el uso de la e.firma del emisor o receptor para obtener el token. La ruta de descarga de CFDI figura en el documento oficial y la consulta de su portada pública agotó el tiempo de espera durante esta revisión. [Portal técnico](https://wwwmat.sat.gob.mx/consultas/42968/consulta-y-recuperacion-de-comprobantes-%28nuevo%29?trk=article-ssr-frontend-pulse_little-text-block) · [URL productivas](https://wwwmat.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461174995058&ssbinary=true) · [Manual de solicitud](https://wwwmat.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461175195160&ssbinary=true)
+
+La revisión documental permite identificar los servicios del adaptador. T001 sigue abierta hasta registrar las operaciones, los campos, los esquemas y las restricciones de los WSDL. La prueba con perfil autorizado corresponde a T018.
+
+La [colección de comprobaciones HTTP](../../tests/http/sat/README.md) registra las acciones obtenidas de los WSDL públicos. Ambas familias exponen `SolicitaDescargaEmitidos`, `SolicitaDescargaRecibidos` y `SolicitaDescargaFolio`. La acción `Descargar` de CFDI se tomó del manual del SAT porque la consulta de metadatos de ese endpoint devolvió HTTP 400. Queda pendiente contrastar los campos y restricciones y ejecutar la integración con autorización.
+
+La construcción contrastó los WSDL públicos de autenticación, solicitudes y verificación. Para los periodos se usaron los campos `FechaInicial`, `FechaFinal`, `TipoSolicitud`, `RfcSolicitante` y el RFC del rol. La verificación enlaza `IdSolicitud` e `IdsPaquetes`. La descarga usa `IdPaquete`, el código del encabezado y el contenido original de `Paquete`. Las [pruebas sintéticas del firmador](../../tests/Sat.Mcp.Signer.UnitTests/Signing/SatDownloadSoapClientTests.cs) comprueban la firma y los campos implementados. La [configuración de las cuentas](../../docs/40-delivery/local-operation.md#instalar-y-configurar-el-perfil) queda pendiente de verificación operativa. [URL productivas del SAT](https://wwwmat.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461174995058&ssbinary=true)
