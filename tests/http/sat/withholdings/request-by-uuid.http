@@ -1,0 +1,8 @@
+### Request documents by fiscal UUID (WITHHOLDINGS)
+# Check IdSolicitud and CodEstatus.
+POST https://retendescargamasivasolicitud.clouda.sat.gob.mx/SolicitaDescargaService.svc
+Content-Type: text/xml; charset=utf-8
+SOAPAction: "http://DescargaMasivaTerceros.sat.gob.mx/ISolicitaDescargaService/SolicitaDescargaFolio"
+Authorization: WRAP access_token="{{$processEnv SAT_WITHHOLDINGS_ACCESS_TOKEN}}"
+
+{{$processEnv SAT_WITHHOLDINGS_REQUEST_BY_UUID_SOAP}}
