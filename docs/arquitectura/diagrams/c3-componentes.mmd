@@ -1,0 +1,33 @@
+flowchart TB
+    subgraph layout_top[" "]
+            codex["Codex<br/>[Sistema externo]<br/>Entrega argumentos y consume salidas."]
+    end
+    subgraph layout_center[" "]
+        subgraph host["Servidor Sat.Mcp · Componentes del proceso"]
+            entrada["Entrada MCP<br/>[Componente]<br/>Registra herramientas y serializa resultados."]
+            perfiles["Control de perfiles<br/>[Componente]<br/>Valida acceso al RFC y a los archivos del perfil."]
+            consulta_cfdi["Consulta pública CFDI<br/>[Componente]<br/>Valida datos y adapta el acuse del SAT."]
+            descargas["Orquestador de descargas<br/>[Componente]<br/>Gestiona solicitud, seguimiento y paquetes."]
+            conciliacion["Documentos y conciliación<br/>[Componente]<br/>Importa XML y concilia registros por UUID."]
+            datos_publicos["Catálogos y listados<br/>[Componente]<br/>Consulta claves y publicaciones por RFC."]
+        end
+    end
+    subgraph layout_bottom[" "]
+            sat["SAT<br/>[Sistema externo]<br/>Consulta CFDI y publicación de datos."]
+            firmador["Firmador SAT<br/>[Contenedor]<br/>Ejecuta las operaciones autenticadas del SAT."]
+            documentos["Almacén documental<br/>[Almacén de datos]<br/>Conserva paquetes, metadatos y reportes."]
+    end
+    codex -->|"Invoca herramientas mediante el protocolo MCP."| entrada
+    entrada -->|"Comprueba permisos de perfil y operación."| perfiles
+    entrada -->|"Despacha la verificación puntual."| consulta_cfdi
+    entrada -->|"Despacha una solicitud de descarga autorizada."| descargas
+    entrada -->|"Despacha importación, búsqueda o conciliación autorizada."| conciliacion
+    entrada -->|"Despacha la búsqueda en catálogos o listados."| datos_publicos
+    consulta_cfdi -->|"Verifica estado de la factura por SOAP y HTTPS."| sat
+    descargas -->|"Pide autenticar, solicitar, verificar o descargar."| firmador
+    descargas -->|"Persiste ID, estado y paquetes por perfil."| documentos
+    conciliacion -->|"Lee XML y guarda índices o resultados."| documentos
+    datos_publicos -->|"Actualiza archivos públicos desde las fuentes del SAT."| sat
+    style layout_top fill:none,stroke:none
+    style layout_center fill:none,stroke:none
+    style layout_bottom fill:none,stroke:none

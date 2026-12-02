@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "presets": {
+    "sdlc-es": {
+      "version": "1.0.0",
+      "source": "local",
+      "manifest_hash": "sha256:215de5e6f34b5b9ced6ab3a0ca0db46bfe776b834b0df891c84f080cb0a29a89",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {},
+      "registered_skills": {},
+      "installed_at": "2026-11-27T05:41:31.150853+00:00"
+    }
+  }
+}

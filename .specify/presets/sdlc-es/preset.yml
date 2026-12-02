@@ -1,0 +1,24 @@
+schema_version: "1.0"
+
+preset:
+  id: "sdlc-es"
+  name: "SDLC en español"
+  version: "1.0.0"
+  description: "Plantilla de especificación en español con release, requisito de origen y solo historias P1 en la release."
+  author: "sdlc-agent"
+
+requires:
+  speckit_version: ">=1.0.12"
+
+provides:
+  templates:
+    - type: "template"
+      name: "spec-template"
+      file: "templates/spec-template.md"
+      description: "Especificación de feature en español, con release y requisitos de origen"
+      replaces: "spec-template"
+
+tags:
+  - "spanish"
+  - "scope"
+  - "releases"

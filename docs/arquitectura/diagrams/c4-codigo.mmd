@@ -1,0 +1,22 @@
+flowchart TB
+    subgraph layout_top[" "]
+            program["Program.cs<br/>[Composición]<br/>Configura dependencias, límites HTTP y stdio."]
+    end
+    subgraph layout_center[" "]
+        subgraph consulta_cfdi["Consulta pública CFDI"]
+            cfditools["CfdiTools<br/>[Clase C#]<br/>Valida datos y arma la expresión CFDI."]
+            client["SatCfdiClient<br/>[Clase C#]<br/>Envía SOAP y parsea el acuse con límites XML."]
+            resultado["ConsultaCfdiResult<br/>[Registro C#]<br/>Agrupa estado, cancelabilidad y validación EFOS."]
+            http["HttpClient<br/>[Dependencia de biblioteca]<br/>Transporta la petición HTTPS al endpoint del SAT."]
+        end
+    end
+    subgraph layout_bottom[" "]
+    end
+    program -->|"Registra sat_consultar_cfdi en el host MCP."| cfditools
+    program -->|"Registra el cliente SOAP en inyección de dependencias."| client
+    cfditools -->|"Invoca ConsultarAsync con la expresión impresa."| client
+    client -->|"Construye el resultado tipado desde el acuse SOAP."| resultado
+    client -->|"Envía la petición HTTPS y propaga el token de cancelación."| http
+    style layout_top fill:none,stroke:none
+    style layout_center fill:none,stroke:none
+    style layout_bottom fill:none,stroke:none

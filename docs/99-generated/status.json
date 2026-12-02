@@ -1,0 +1,543 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-27T07:35:29+00:00",
+  "project": "Sat.Mcp",
+  "source_hashes": {
+    "docs/10-discovery/requirements.md": "93b41f82fad8e3330a1ef525a1f02a92ed44418fb93e9df77b859fce0d532fa2",
+    "docs/20-planning/project-plan.md": "21c8c3871291fba130a77f0dc48d416287d3d20590ae5e70cea22c485f4984c6",
+    "docs/20-planning/releases.md": "2c8a39db1a337837da8128a0a2aae385773272fb6344d0ca6240c60f4f68811a",
+    "sdlc.toml": "de25f77794e640bb9351374bfd1699987a93af26083e9f65cfd23316df81ea56",
+    "specs/001-download-cfdi/plan.md": "dcb19ae897181243252601a67eb67f31ce8ebb5f6b1cf3ea86f2e05907f34d79",
+    "specs/001-download-cfdi/spec.md": "1e10ead177e63d1418d2174e02b7197346a0dd6141edd27943508f7c4f8f6754",
+    "specs/001-download-cfdi/tasks.md": "fffb27e63417da8009e7aeccc37897d005ba8bc0e59956cd52f2559cba3d85e0"
+  },
+  "usable_today": [],
+  "verified_with_evidence": [],
+  "blocked_actions": [
+    {
+      "action": "Acreditar el acceso autenticado al SAT",
+      "reason": "Se requiere una e.firma vigente bajo custodia local y un perfil autorizado.",
+      "next_step": "Designar contribuyente y operador para la comprobación real de CFDI y retenciones."
+    },
+    {
+      "action": "Acreditar facturación y operaciones de certificador",
+      "reason": "Faltan PAC, contratos y permisos del perfil correspondientes.",
+      "next_step": "Seleccionar PAC y gestionar acceso de certificador separado para las operaciones reservadas."
+    },
+    {
+      "action": "Acreditar integraciones sectoriales y aduaneras",
+      "reason": "Faltan perfiles, permisos y contratos habilitados para cada canal.",
+      "next_step": "Confirmar accesos OCSP, financieros, tabaco y juegos, VUCEM y ANAM según el módulo."
+    }
+  ],
+  "active_release": {
+    "name": "Release 1",
+    "title": "Versión completa de Sat.Mcp",
+    "state": "En curso",
+    "demo": "",
+    "frozen_on": "2026-11-27",
+    "security_audit": "Pendiente",
+    "features": [
+      {
+        "name": "Descargar CFDI con e.firma",
+        "result": "El operador autorizado solicita, consulta y recupera los paquetes oficiales de CFDI desde su perfil local.",
+        "state": "En construcción",
+        "spec": "specs/001-download-cfdi",
+        "requirements": "REQ-002, REQ-003, REQ-004, REQ-005",
+        "added_after_freeze": false,
+        "evidence": "[Pruebas locales y validación externa pendiente](../40-delivery/execution-progress.md#construcción-de-la-descarga-y-del-archivo-local)",
+        "stories": {},
+        "tasks": {
+          "done": 14,
+          "total": 19,
+          "convergence_open": 0
+        }
+      },
+      {
+        "name": "Leer y validar comprobantes",
+        "result": "El operador inspecciona XML, certificados públicos y catálogos normativos.",
+        "state": "Pendiente",
+        "spec": null,
+        "requirements": "REQ-006, REQ-007",
+        "added_after_freeze": false,
+        "evidence": "Lectura XML comprobada. [Evidencia parcial](../40-delivery/execution-progress.md#primera-construcción-del-alcance-de-lectura)",
+        "stories": {},
+        "tasks": {
+          "done": 0,
+          "total": 0,
+          "convergence_open": 0
+        }
+      },
+      {
+        "name": "Recuperar comprobantes de retenciones",
+        "result": "El titular recupera y localiza los paquetes de retenciones de su perfil.",
+        "state": "Pendiente",
+        "spec": null,
+        "requirements": "REQ-008",
+        "added_after_freeze": false,
+        "evidence": null,
+        "stories": {},
+        "tasks": {
+          "done": 0,
+          "total": 0,
+          "convergence_open": 0
+        }
+      },
+      {
+        "name": "Buscar y conciliar comprobantes",
+        "result": "El operador importa, filtra, compara y exporta resultados vinculados al UUID y a su fuente.",
+        "state": "Pendiente",
+        "spec": null,
+        "requirements": "REQ-009, REQ-010",
+        "added_after_freeze": false,
+        "evidence": null,
+        "stories": {},
+        "tasks": {
+          "done": 0,
+          "total": 0,
+          "convergence_open": 0
+        }
+      },
+      {
+        "name": "Consultar referencias públicas",
+        "result": "El operador busca en listados, registros e indicadores y distingue su origen y vigencia.",
+        "state": "Pendiente",
+        "spec": null,
+        "requirements": "REQ-011",
+        "added_after_freeze": false,
+        "evidence": null,
+        "stories": {},
+        "tasks": {
+          "done": 0,
+          "total": 0,
+          "convergence_open": 0
+        }
+      },
+      {
+        "name": "Gestionar acceso y disponibilidad",
+        "result": "El administrador diagnostica perfiles, conexión y vigencia, y actualiza referencias públicas.",
+        "state": "Pendiente",
+        "spec": null,
+        "requirements": "REQ-012",
+        "added_after_freeze": false,
+        "evidence": null,
+        "stories": {},
+        "tasks": {
+          "done": 0,
+          "total": 0,
+          "convergence_open": 0
+        }
+      },
+      {
+        "name": "Descubrir recursos y guías MCP",
+        "result": "El cliente compatible puede descubrir instrucciones y consultar referencias autorizadas.",
+        "state": "Pendiente",
+        "spec": null,
+        "requirements": "REQ-021",
+        "added_after_freeze": false,
+        "evidence": null,
+        "stories": {},
+        "tasks": {
+          "done": 0,
+          "total": 0,
+          "convergence_open": 0
+        }
+      },
+      {
+        "name": "Operar facturación vía PAC",
+        "result": "El emisor prepara, timbra, consulta relaciones y gestiona cancelaciones con confirmación y acuses.",
+        "state": "Pendiente",
+        "spec": null,
+        "requirements": "REQ-013",
+        "added_after_freeze": false,
+        "evidence": null,
+        "stories": {},
+        "tasks": {
+          "done": 0,
+          "total": 0,
+          "convergence_open": 0
+        }
+      },
+      {
+        "name": "Operar como certificador autorizado",
+        "result": "Un perfil habilitado presenta CFDI timbrados y actualiza los listados que su acceso permita.",
+        "state": "Pendiente",
+        "spec": null,
+        "requirements": "REQ-014",
+        "added_after_freeze": false,
+        "evidence": null,
+        "stories": {},
+        "tasks": {
+          "done": 0,
+          "total": 0,
+          "convergence_open": 0
+        }
+      },
+      {
+        "name": "Asistir trámites de portal",
+        "result": "El operador prepara insumos y archivos, localiza la ficha oficial y lee constancias o acuses aportados.",
+        "state": "Pendiente",
+        "spec": null,
+        "requirements": "REQ-015",
+        "added_after_freeze": false,
+        "evidence": "Cuatro guías oficiales de recuperación comprobadas. [Evidencia parcial](../40-delivery/execution-progress.md#primera-construcción-del-alcance-de-lectura)",
+        "stories": {},
+        "tasks": {
+          "done": 0,
+          "total": 0,
+          "convergence_open": 0
+        }
+      },
+      {
+        "name": "Consultar certificados mediante OCSP",
+        "result": "El operador habilitado verifica el estado de certificados e.firma por el canal autorizado.",
+        "state": "Pendiente",
+        "spec": null,
+        "requirements": "REQ-016",
+        "added_after_freeze": false,
+        "evidence": null,
+        "stories": {},
+        "tasks": {
+          "done": 0,
+          "total": 0,
+          "convergence_open": 0
+        }
+      },
+      {
+        "name": "Operar integraciones sectoriales del SAT",
+        "result": "Las instituciones y operadores habilitados validan, presentan o consultan operaciones en sus canales.",
+        "state": "Pendiente",
+        "spec": null,
+        "requirements": "REQ-017, REQ-018, REQ-019",
+        "added_after_freeze": false,
+        "evidence": null,
+        "stories": {},
+        "tasks": {
+          "done": 0,
+          "total": 0,
+          "convergence_open": 0
+        }
+      },
+      {
+        "name": "Operar integraciones de comercio exterior",
+        "result": "El operador habilitado presenta documentos y consulta estados o referencias en VUCEM o ANAM.",
+        "state": "Pendiente",
+        "spec": null,
+        "requirements": "REQ-020",
+        "added_after_freeze": false,
+        "evidence": null,
+        "stories": {},
+        "tasks": {
+          "done": 0,
+          "total": 0,
+          "convergence_open": 0
+        }
+      }
+    ],
+    "features_closed": 0,
+    "features_total": 13,
+    "features_cancelled": 0,
+    "features_added_after_freeze": 0
+  },
+  "display_release": {
+    "name": "Release 1",
+    "title": "Versión completa de Sat.Mcp",
+    "state": "En curso",
+    "demo": "",
+    "frozen_on": "2026-11-27",
+    "security_audit": "Pendiente",
+    "features": [
+      {
+        "name": "Descargar CFDI con e.firma",
+        "result": "El operador autorizado solicita, consulta y recupera los paquetes oficiales de CFDI desde su perfil local.",
+        "state": "En construcción",
+        "spec": "specs/001-download-cfdi",
+        "requirements": "REQ-002, REQ-003, REQ-004, REQ-005",
+        "added_after_freeze": false,
+        "evidence": "[Pruebas locales y validación externa pendiente](../40-delivery/execution-progress.md#construcción-de-la-descarga-y-del-archivo-local)",
+        "stories": {},
+        "tasks": {
+          "done": 14,
+          "total": 19,
+          "convergence_open": 0
+        }
+      },
+      {
+        "name": "Leer y validar comprobantes",
+        "result": "El operador inspecciona XML, certificados públicos y catálogos normativos.",
+        "state": "Pendiente",
+        "spec": null,
+        "requirements": "REQ-006, REQ-007",
+        "added_after_freeze": false,
+        "evidence": "Lectura XML comprobada. [Evidencia parcial](../40-delivery/execution-progress.md#primera-construcción-del-alcance-de-lectura)",
+        "stories": {},
+        "tasks": {
+          "done": 0,
+          "total": 0,
+          "convergence_open": 0
+        }
+      },
+      {
+        "name": "Recuperar comprobantes de retenciones",
+        "result": "El titular recupera y localiza los paquetes de retenciones de su perfil.",
+        "state": "Pendiente",
+        "spec": null,
+        "requirements": "REQ-008",
+        "added_after_freeze": false,
+        "evidence": null,
+        "stories": {},
+        "tasks": {
+          "done": 0,
+          "total": 0,
+          "convergence_open": 0
+        }
+      },
+      {
+        "name": "Buscar y conciliar comprobantes",
+        "result": "El operador importa, filtra, compara y exporta resultados vinculados al UUID y a su fuente.",
+        "state": "Pendiente",
+        "spec": null,
+        "requirements": "REQ-009, REQ-010",
+        "added_after_freeze": false,
+        "evidence": null,
+        "stories": {},
+        "tasks": {
+          "done": 0,
+          "total": 0,
+          "convergence_open": 0
+        }
+      },
+      {
+        "name": "Consultar referencias públicas",
+        "result": "El operador busca en listados, registros e indicadores y distingue su origen y vigencia.",
+        "state": "Pendiente",
+        "spec": null,
+        "requirements": "REQ-011",
+        "added_after_freeze": false,
+        "evidence": null,
+        "stories": {},
+        "tasks": {
+          "done": 0,
+          "total": 0,
+          "convergence_open": 0
+        }
+      },
+      {
+        "name": "Gestionar acceso y disponibilidad",
+        "result": "El administrador diagnostica perfiles, conexión y vigencia, y actualiza referencias públicas.",
+        "state": "Pendiente",
+        "spec": null,
+        "requirements": "REQ-012",
+        "added_after_freeze": false,
+        "evidence": null,
+        "stories": {},
+        "tasks": {
+          "done": 0,
+          "total": 0,
+          "convergence_open": 0
+        }
+      },
+      {
+        "name": "Descubrir recursos y guías MCP",
+        "result": "El cliente compatible puede descubrir instrucciones y consultar referencias autorizadas.",
+        "state": "Pendiente",
+        "spec": null,
+        "requirements": "REQ-021",
+        "added_after_freeze": false,
+        "evidence": null,
+        "stories": {},
+        "tasks": {
+          "done": 0,
+          "total": 0,
+          "convergence_open": 0
+        }
+      },
+      {
+        "name": "Operar facturación vía PAC",
+        "result": "El emisor prepara, timbra, consulta relaciones y gestiona cancelaciones con confirmación y acuses.",
+        "state": "Pendiente",
+        "spec": null,
+        "requirements": "REQ-013",
+        "added_after_freeze": false,
+        "evidence": null,
+        "stories": {},
+        "tasks": {
+          "done": 0,
+          "total": 0,
+          "convergence_open": 0
+        }
+      },
+      {
+        "name": "Operar como certificador autorizado",
+        "result": "Un perfil habilitado presenta CFDI timbrados y actualiza los listados que su acceso permita.",
+        "state": "Pendiente",
+        "spec": null,
+        "requirements": "REQ-014",
+        "added_after_freeze": false,
+        "evidence": null,
+        "stories": {},
+        "tasks": {
+          "done": 0,
+          "total": 0,
+          "convergence_open": 0
+        }
+      },
+      {
+        "name": "Asistir trámites de portal",
+        "result": "El operador prepara insumos y archivos, localiza la ficha oficial y lee constancias o acuses aportados.",
+        "state": "Pendiente",
+        "spec": null,
+        "requirements": "REQ-015",
+        "added_after_freeze": false,
+        "evidence": "Cuatro guías oficiales de recuperación comprobadas. [Evidencia parcial](../40-delivery/execution-progress.md#primera-construcción-del-alcance-de-lectura)",
+        "stories": {},
+        "tasks": {
+          "done": 0,
+          "total": 0,
+          "convergence_open": 0
+        }
+      },
+      {
+        "name": "Consultar certificados mediante OCSP",
+        "result": "El operador habilitado verifica el estado de certificados e.firma por el canal autorizado.",
+        "state": "Pendiente",
+        "spec": null,
+        "requirements": "REQ-016",
+        "added_after_freeze": false,
+        "evidence": null,
+        "stories": {},
+        "tasks": {
+          "done": 0,
+          "total": 0,
+          "convergence_open": 0
+        }
+      },
+      {
+        "name": "Operar integraciones sectoriales del SAT",
+        "result": "Las instituciones y operadores habilitados validan, presentan o consultan operaciones en sus canales.",
+        "state": "Pendiente",
+        "spec": null,
+        "requirements": "REQ-017, REQ-018, REQ-019",
+        "added_after_freeze": false,
+        "evidence": null,
+        "stories": {},
+        "tasks": {
+          "done": 0,
+          "total": 0,
+          "convergence_open": 0
+        }
+      },
+      {
+        "name": "Operar integraciones de comercio exterior",
+        "result": "El operador habilitado presenta documentos y consulta estados o referencias en VUCEM o ANAM.",
+        "state": "Pendiente",
+        "spec": null,
+        "requirements": "REQ-020",
+        "added_after_freeze": false,
+        "evidence": null,
+        "stories": {},
+        "tasks": {
+          "done": 0,
+          "total": 0,
+          "convergence_open": 0
+        }
+      }
+    ],
+    "features_closed": 0,
+    "features_total": 13,
+    "features_cancelled": 0,
+    "features_added_after_freeze": 0
+  },
+  "releases": [
+    {
+      "name": "Release 1",
+      "title": "Versión completa de Sat.Mcp",
+      "state": "En curso",
+      "features_closed": 0,
+      "features_total": 13,
+      "features_cancelled": 0
+    }
+  ],
+  "parking_lot": {
+    "ideas": 0
+  },
+  "bugs": {
+    "open": 0,
+    "critical_open": 0
+  },
+  "errors": [],
+  "warnings": [
+    "sdlc.toml todavía no está aceptado: correr «profiles.py accept» después de la revisión conjunta."
+  ],
+  "next_action": "Continuar «Descargar CFDI con e.firma»: 14 de 19 tareas hechas (/speckit-implement, después /speckit-converge).",
+  "profile": "tool",
+  "tracking": {
+    "mode": "full",
+    "path": "docs/20-planning/releases.md"
+  },
+  "controls": [
+    {
+      "id": "secrets-out-of-repo",
+      "mandatory": true,
+      "state": "required",
+      "reason": "Ningún secreto versionado",
+      "evidence": "Escaneo de secretos o revisión del diff",
+      "evidence_link": "Revisar el material que se empaquetará y versionará."
+    },
+    {
+      "id": "simulations-identified",
+      "mandatory": true,
+      "state": "verified",
+      "reason": "Lo simulado y los datos reales quedan identificados",
+      "evidence": "Sección en el README o en el seguimiento",
+      "evidence_link": "Los [ejemplos de referencia](../ejemplos-mcp-sat.md) identifican los datos ficticios."
+    },
+    {
+      "id": "behavior-verified",
+      "mandatory": true,
+      "state": "required",
+      "reason": "El comportamiento relevante se comprobó con pruebas ejecutadas",
+      "evidence": "Resultado de pruebas",
+      "evidence_link": "[Evidencia previa](../40-delivery/baseline-public-cfdi.md) de la consulta pública. Resto del alcance en construcción o pendiente."
+    },
+    {
+      "id": "clean-install-verified",
+      "mandatory": false,
+      "state": "required",
+      "reason": "Se instala, configura y usa desde un entorno limpio",
+      "evidence": "Instalación limpia y ejecución de un caso real, con su salida",
+      "evidence_link": "Verificar instalación limpia, configuración y recuperación según la especificación de producto."
+    },
+    {
+      "id": "personal-data-protection",
+      "mandatory": false,
+      "state": "required",
+      "reason": "Datos personales protegidos y retención definida",
+      "evidence": "Revisión documentada",
+      "evidence_link": "Verificar aislamiento, custodia y retención fiscal antes de la aceptación."
+    }
+  ],
+  "progress": {
+    "formula": "v3",
+    "score": 6,
+    "state": "BLOQUEADO",
+    "gate_passed": false,
+    "scope": "Release 1 — Versión completa de Sat.Mcp",
+    "components": [
+      {
+        "name": "features",
+        "weight": 90,
+        "value": 0.0494,
+        "counted": true,
+        "detail": "0 de 13 features cerradas"
+      },
+      {
+        "name": "controls",
+        "weight": 10,
+        "value": 0.2,
+        "counted": true,
+        "detail": "1 de 5 con evidencia"
+      }
+    ]
+  }
+}
