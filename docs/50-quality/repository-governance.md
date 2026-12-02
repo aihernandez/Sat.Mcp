@@ -1,7 +1,7 @@
 # Gobierno del repositorio
 
-Sat.Mcp se versiona en el repositorio local con `main` como rama base. El destino
-remoto y las condiciones de publicación quedan pendientes de decisión.
+Sat.Mcp usa `main` como rama base y `origin` como remoto del repositorio privado.
+[Repositorio de Sat.Mcp en GitHub](https://github.com/aihernandez/Sat.Mcp)
 
 | Aspecto | Convención propuesta |
 | --- | --- |
@@ -11,6 +11,6 @@ remoto y las condiciones de publicación quedan pendientes de decisión.
 | Seguimiento | Reusar un solo tablero si se selecciona proveedor. Hasta entonces, el registro de ejecución y la evidencia local identifican el trabajo. |
 | Entornos y publicación | Mapeo pendiente de hosting y proveedor. La primera operación local se revisa contra requisitos y evidencia de aceptación operativa. |
 | Evidencia y secretos | Revisar el índice de Git antes de cada commit. Guardar credenciales, tokens, documentos fiscales reales y metadatos del equipo en local. Los casos reproducibles usan datos ficticios. |
-| Controles remotos | Remoto, proveedor, protecciones, plantillas aplicables y CI quedan para cuando exista un repositorio habilitado. |
+| Controles remotos | GitHub aloja las ramas y los PR. La configuración de protecciones, plantillas y CI está pendiente. |
 
 La validación documental de la adopción se registra en el [registro de ejecución](../40-delivery/execution-progress.md).

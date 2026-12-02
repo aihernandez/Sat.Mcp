@@ -1,21 +1,31 @@
-# MCP del SAT
+# Sat.Mcp
 
-Servidor MCP local en C# para consultar CFDI, leer XML y encontrar los canales oficiales de recuperación de documentos fiscales. Se generó con `mcpserver` del SDK .NET 11.0.100, que incluye `Microsoft.McpServer.ProjectTemplates.11.0` 11.0.0. El proyecto conserva las dependencias `ModelContextProtocol` 2.1.0 y `Microsoft.Extensions.Hosting` 11.0.0 del template.
-[Microsoft Learn](https://learn.microsoft.com/en-us/aspnet/core/release-notes/aspnetcore-11?view=aspnetcore-11.0) · [SDK de .NET 11](https://dotnet.microsoft.com/en-us/download/dotnet/latest) · [Template de NuGet](https://www.nuget.org/packages/Microsoft.McpServer.ProjectTemplates.11.0/11.0.0)
+![C#](https://img.shields.io/badge/C%23-512BD4?logo=dotnet&logoColor=white)
+![.NET 11](https://img.shields.io/badge/.NET-11-512BD4)
+![MCP por stdio](https://img.shields.io/badge/MCP-stdio-1F6FEB)
 
-El [catálogo documental](docs/README.md) enlaza la [arquitectura C4](docs/arquitectura/diseno-arquitectonico.md), los [requisitos](docs/10-discovery/requirements.md), las [releases](docs/20-planning/releases.md) y la [especificación de la versión completa](docs/30-design/product-spec.md). Los ejemplos de descarga y operaciones fiscales ilustran el diseño. La evidencia ejecutada que sigue corresponde a la consulta pública.
+Sat.Mcp es un servidor local del Model Context Protocol (MCP) para consultar el estado de
+comprobantes fiscales digitales por Internet (CFDI) ante el SAT de México, leer y validar sus XML,
+y recuperar y conciliar CFDI y retenciones de perfiles fiscales autorizados. Se ejecuta en Windows
+y se conecta a Codex u otro cliente MCP mediante `stdio`.
 
-La [estructura y operación local](docs/40-delivery/local-operation.md) explica los proyectos `src/Sat.Mcp` y `src/Sat.Mcp.Signer`, la configuración de perfiles, los XSD oficiales y el árbol privado de archivos. Los paquetes fiscales para Codex están en el [índice de skills](skills/README.md).
+La consulta pública funciona sin e.firma. La descarga masiva requiere un perfil autorizado
+y un firmador local de Windows que administra la e.firma. Los ZIP, XML y reportes se conservan
+en el equipo del operador. El alcance fiscal cubre consulta y recuperación de documentos existentes.
+[Guía de operación local](docs/40-delivery/local-operation.md) · [Alcance de lectura](docs/30-design/read-only-boundary.md)
 
 ## Ejecutar y conectar
 
-Desde la carpeta `Sat.Mcp`, compila con el SDK local de Windows. Si tienes .NET 11 instalado en el sistema, puedes usar `dotnet`.
+Desde la raíz del repositorio, compila con el SDK de .NET 11. El ejemplo usa el SDK local
+en `.dotnet`. Si tienes el SDK instalado en el sistema, usa `dotnet`.
 
 ```powershell
 .\.dotnet\dotnet.exe build --configuration Release
 ```
 
-El cliente MCP lanza el proceso con transporte `stdio`. Para registrarlo en Codex, ejecuta desde la misma carpeta el siguiente comando y abre una sesión nueva. El registro se aplica a tu configuración de Codex. [Documentación de Codex MCP](https://developers.openai.com/codex/mcp)
+Para registrar el servidor en Codex, ejecuta estos comandos desde la misma carpeta y abre
+una sesión nueva. Si usas el SDK del sistema, asigna `(Get-Command dotnet).Source` a `$dotnet`.
+[Documentación de Codex MCP](https://developers.openai.com/codex/mcp)
 
 ```powershell
 $dotnet = (Resolve-Path '.\.dotnet\dotnet.exe').Path
@@ -23,11 +33,51 @@ $server = (Resolve-Path '.\bin\Release\net11.0\Sat.Mcp.dll').Path
 codex mcp add sat -- $dotnet $server
 ```
 
-Para otro cliente MCP compatible con `stdio`, usa la ruta absoluta al ejecutable `dotnet` como comando y la ruta absoluta a `Sat.Mcp.dll` como único argumento. El proceso necesita salida HTTPS al host `consultaqr.facturaelectronica.sat.gob.mx` por el puerto 443.
+Para otro cliente MCP, configura `stdio` con la ruta absoluta a `dotnet` como comando
+y la ruta absoluta a `Sat.Mcp.dll` como argumento. La consulta pública requiere salida HTTPS
+al host `consultaqr.facturaelectronica.sat.gob.mx` por el puerto 443.
 
-## Herramienta disponible
+## Skills y herramientas MCP
 
-`sat_consultar_cfdi` recibe el UUID del timbre, los RFC del emisor y receptor, el total exacto como texto con punto decimal y los últimos ocho caracteres del atributo `Sello` del CFDI. El servidor envía estos datos al SAT y devuelve su código, estado, información de cancelación y `ValidacionEFOS` cuando el acuse contiene esos campos. La consulta funciona sin e.firma, CSD ni clave de API. [Contrato SOAP del SAT](https://wwwmat.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461175223997&ssbinary=true) · [Especificación del QR](https://wwwmat.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461176205015&ssbinary=true)
+Las ocho skills de Codex guían las tareas del operador. La tabla vincula cada skill con las
+herramientas y recursos disponibles. El servidor registra 17 herramientas MCP. El catálogo de la
+release contempla 51 y detalla la cobertura de los demás módulos.
+[Índice de skills](skills/README.md) · [Catálogo de producto](docs/30-design/product-spec.md)
+
+### Comprobantes fiscales
+
+| Skill | Herramientas y uso |
+| --- | --- |
+| [Verificar comprobantes](.agents/skills/sat-verificar-comprobantes/SKILL.md) | `sat_consultar_cfdi` consulta estado y cancelación ante el SAT. `sat_leer_xml_cfdi` extrae datos. `sat_validar_estructura_cfdi` valida contra XSD. `sat_buscar_claves_catalogo` busca claves del XSD instalado. `sat_inspeccionar_certificado` revisa titular, RFC y vigencia de un certificado público. |
+| [Recuperar comprobantes](.agents/skills/sat-recuperar-comprobantes/SKILL.md) | `sat_solicitar_descarga` abre una solicitud por periodo, `sat_listar_solicitudes` lista folios locales, `sat_consultar_descarga` verifica el estado y `sat_descargar_paquete` recupera el ZIP. |
+| [Conciliar y reportar](.agents/skills/sat-conciliar-y-reportar/SKILL.md) | `sat_importar_paquete` incorpora XML al archivo privado, `sat_buscar_comprobantes` consulta ese archivo, `sat_conciliar_comprobantes` coteja registros y `sat_exportar_comprobantes` exporta diferencias en CSV. |
+| [Operar facturación](.agents/skills/sat-operar-facturacion/SKILL.md) | Usa `sat_consultar_cfdi` para revisar el estado de una factura existente. La consulta de relaciones depende de la cobertura del canal. |
+
+### RFC, trámites y canales sectoriales
+
+| Skill | Herramientas y uso |
+| --- | --- |
+| [Revisar RFC y proveedores](.agents/skills/sat-revisar-rfc-y-proveedores/SKILL.md) | `sat_sincronizar_datos_publicos` actualiza la copia local de listados del SAT y `sat_consultar_listados_rfc` busca un RFC e informa el corte disponible. |
+| [Asistir trámites](.agents/skills/sat-asistir-tramites/SKILL.md) | `sat_encontrar_tramite` indica el canal oficial para recuperar la Opinión 32-D, la Constancia de Situación Fiscal o los acuses de RFC y de declaraciones presentadas. |
+| [Operar integraciones sectoriales](.agents/skills/sat-operar-integraciones-sectoriales/SKILL.md) | Consulta `sat://cobertura` para orientar la recuperación de acuses. El acceso depende del canal y del perfil habilitado. |
+
+### Administración
+
+| Skill | Herramientas y uso |
+| --- | --- |
+| [Administrar integración](.agents/skills/sat-administrar-integracion/SKILL.md) | Consulta `sat://cobertura` para conocer los perfiles y usa `sat_diagnosticar_integracion` para revisar su bitácora local autorizada. |
+
+### Recursos y prompts
+
+- **Recursos** `sat://cobertura`, `sat://tramites/{clave}`, `sat://catalogos/{catalogo}/{version}`, `sat://descargas/{id}/acuse` y `sat://descargas/{id}/paquetes/{package}`.
+- **Prompts** `verificar_factura`, `conciliar_periodo` y `revisar_cancelacion`.
+
+## Primera consulta
+
+Llama a `sat_consultar_cfdi` con el UUID del timbre, los RFC de emisor y receptor, el total exacto
+como texto con punto decimal y los últimos ocho caracteres del atributo `Sello`. Si tienes el XML,
+puedes pasar su contenido a `sat_leer_xml_cfdi` o colocar `<UUID>.xml` en
+`%LOCALAPPDATA%/Sat.Mcp/inbox/` y usar `sat://archivos/<UUID>` como referencia de archivo.
 
 Ejemplo con un folio ficticio y RFC genéricos. El acuse esperado es `N - 602` con estado `No Encontrado`.
 
@@ -41,51 +91,12 @@ Ejemplo con un folio ficticio y RFC genéricos. El acuse esperado es `N - 602` c
 }
 ```
 
-### Verificación
+La respuesta conserva el código y estado que reporta el SAT, la información de cancelación
+y `ValidacionEFOS` cuando esos campos vienen en el acuse.
+[Contrato SOAP del SAT](https://wwwmat.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461175223997&ssbinary=true) · [Especificación del QR](https://wwwmat.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461176205015&ssbinary=true)
 
-Para comprobar los servicios del SAT directamente desde Visual Studio, abre la [colección de solicitudes `.http`](tests/http/sat/README.md). Tiene un archivo por operación para la consulta pública y la descarga masiva de CFDI y retenciones.
+## Verificación y documentación
 
-En Windows, con SDK 11.0.100, la compilación Release terminó sin advertencias ni errores en 45.56 segundos, incluida la restauración. Para verificar la integración nueva, un cliente MCP inició el servidor por `stdio` y comprobó que la herramienta se anunciara como de lectura. En la misma sesión, se rechazó `25,50` y el SOAP de producción devolvió el acuse `N - 602` del ejemplo en formato estructurado. La ejecución del cliente tardó 4.72 segundos y usó datos ficticios.
-
-## Herramientas locales de lectura
-
-| Herramienta | Uso |
-| --- | --- |
-| `sat_leer_xml_cfdi` | Lee los campos declarados en un CFDI que aportes en `xml` o mediante `archivo`. El resultado incluye versión, folio del timbre si está presente, RFC, importes y datos de impuestos. Para usar una referencia, coloca el XML como `<UUID>.xml` en `%LOCALAPPDATA%/Sat.Mcp/inbox/` y pasa `sat://archivos/<UUID>`. La bandeja pertenece al usuario local que inicia el MCP. |
-| `sat_encontrar_tramite` | Devuelve el enlace y los pasos de recuperación para `opinion_cumplimiento_32d`, `constancia_situacion_fiscal`, `acuses_rfc` y `acuses_declaraciones_presentadas`. El titular obtiene el documento en el portal oficial. |
-
-La [revisión de alcance de lectura](docs/30-design/read-only-boundary.md) documenta qué acciones fiscales quedan fuera de la ejecución. La evidencia de las herramientas nuevas y del proyecto xUnit está en el [registro de avance](docs/40-delivery/execution-progress.md#primera-construcción-del-alcance-de-lectura).
-
-## Descarga e integraciones de lectura
-
-| Módulo | Capacidad |
-| --- | --- |
-| Descarga de CFDI y retenciones | Solicitud por periodo, listado, verificación, recuperación de ZIP e inspección de la bitácora. Requiere configurar un perfil y un firmador local autorizado. |
-| Archivo de CFDI | Importar los XML de un ZIP finalizado, buscar por RFC y UUID, conciliar por periodo y exportar diferencias en CSV privado. |
-| Validación y certificados | Validar CFDI 3.3 y 4.0 contra los XSD instalados, buscar claves del catálogo XSD y consultar titular, RFC y vigencia por fechas de un certificado público. |
-| Datos abiertos del SAT | Sincronizar y buscar por RFC en las listas 69-B, 69-B Bis y las categorías disponibles del artículo 69. La búsqueda se realiza localmente. |
-| Protocolo MCP | Recursos de cobertura, trámites, catálogos, acuses y paquetes, más tres prompts de lectura. |
-
-La [evidencia de construcción](docs/40-delivery/execution-progress.md#construcción-de-la-descarga-y-del-archivo-local) registra las 17 herramientas, los resultados comprobados y los accesos que siguen pendientes.
-
-## Otros servicios que puede integrar el MCP
-
-| Servicio | Qué permitiría | Qué necesita |
-| --- | --- | --- |
-| Descarga masiva de CFDI y retenciones | Recuperar XML o metadatos de comprobantes emitidos y recibidos. Permite conciliación, revisión de cancelados en metadatos y reportes por periodo. | RFC solicitante, e.firma vigente (`.cer`, `.key` y contraseña de la llave o equivalente en un almacén), firma de peticiones SOAP y token del SAT. El solicitante debe ser el emisor o receptor. [SAT](https://wwwmat.sat.gob.mx/consultas/42968/consulta-y-recuperacion-de-comprobantes-%28nuevo%29) |
-| Catálogos y XSD de CFDI 4.0 | Buscar claves SAT y validar la estructura de XML localmente. | Archivos oficiales del Anexo 20 y una copia local actualizable. [SAT](https://wwwmat.sat.gob.mx/consultas/35025/formato-de-factura-electronica-%28anexo-20%29) |
-| Datos abiertos del artículo 69-B | Consultar si un RFC figura en una publicación e informar su categoría y fecha. | Archivo publicado por el SAT. La consulta depende de la fecha de la copia. [SAT](https://www.sat.gob.mx/minisitio/DatosAbiertos/contribuyentes_publicados.html) |
-| Validación de RFC en el padrón | Verificar la existencia del RFC. | El SAT documenta un trámite web con CAPTCHA. Su uso queda como flujo asistido en el portal. [SAT](https://www.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461175429696&ssbinary=true) |
-| Timbrado y cancelación | Certificar facturas o tramitar la cancelación por la integración de un PAC autorizado. | Cuenta y credenciales del PAC, CSD según la operación y el contrato del proveedor. [PAC autorizados](https://www.sat.gob.mx/portal/public/tramites/lista-de-proveedores-autorizados-de-certificacion-de-cfdi) · [Cancelación](https://www.sat.gob.mx/minisitio/Factura/cancela_procesocancelacion.htm) |
-
-### Conexión para descarga masiva
-
-El SAT publica cuatro operaciones SOAP para CFDI y cuatro equivalentes para retenciones. Los equipos que las consuman necesitan salida HTTPS a los hosts correspondientes.
-
-1. **Autenticación.** El servidor firma con la e.firma y obtiene el token.
-2. **Solicitud.** El servidor envía los filtros y el tipo de descarga (`Metadata` o `CFDI`) y recibe un identificador de solicitud.
-3. **Verificación.** El servidor consulta el estado con ese identificador y obtiene los identificadores de paquetes cuando el SAT termina.
-4. **Descarga.** El servidor obtiene los paquetes y puede extraer y resumir la información para el cliente MCP.
-
-Para incorporar ese flujo, conservar la e.firma y el token en el entorno del servidor y exponer al cliente sólo los filtros, identificadores de solicitud y resultados necesarios.
-[URLs productivas del SAT](https://wwwmat.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461174995058&ssbinary=true) · [Solicitud y autenticación](https://www.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461175195160&ssbinary=true) · [Verificación](https://wwwmat.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461175779527&ssbinary=true)
+- **Consulta pública** comprobada contra el SOAP del SAT con datos ficticios. [Evidencia](docs/40-delivery/baseline-public-cfdi.md) · [Solicitudes `.http`](tests/http/sat/README.md)
+- **Descarga autenticada** comprobada con pruebas locales y datos sintéticos. La comprobación con e.firma sigue pendiente. [Operación local](docs/40-delivery/local-operation.md#evidencia-y-acceso-real) · [Registro de ejecución](docs/40-delivery/execution-progress.md)
+- **Desarrollo** y estado de la entrega. [Mapa documental](docs/README.md) · [Arquitectura C4](docs/arquitectura/diseno-arquitectonico.md) · [Requisitos](docs/10-discovery/requirements.md) · [Releases](docs/20-planning/releases.md)

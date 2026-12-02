@@ -11,7 +11,7 @@ Un operador fiscal consulta documentos del SAT desde su cliente MCP. La [versió
 
 | Pregunta | Respuesta |
 | --- | --- |
-| ¿Qué puede usarse hoy? | Consulta de estado de un CFDI mediante `sat_consultar_cfdi`. [Comandos y ejemplo](../../README.md#herramienta-disponible) |
+| ¿Qué puede usarse hoy? | Consulta de estado de un CFDI mediante `sat_consultar_cfdi`. [Comandos y ejemplo](../../README.md#primera-consulta) |
 | ¿Cómo se unen el cliente, Sat.Mcp y el SAT? | Las [vistas de Architecture Engine](../arquitectura/diseno-arquitectonico.md#2-vistas-c4) ubican transporte, firmador, perfil y almacenes. |
 | ¿Dónde se detalla la descarga de CFDI? | [Descargar CFDI con e.firma](../../specs/001-download-cfdi/spec.md). Su fuente de alcance es [Release 1](../20-planning/releases.md#release-1--versión-completa-de-satmcp). |
 | ¿Qué pasos seguirían? | Credencial local y autorización → solicitud, seguimiento y descarga → análisis y conciliación → operaciones fiscales habilitadas. [Plan del proyecto](../20-planning/project-plan.md) |
